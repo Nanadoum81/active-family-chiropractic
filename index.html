@@ -256,14 +256,14 @@ input,select,textarea{text-align:center}
 <h3>Body Fix Assessment</h3>
 <p>A focused 20-minute visit with Dr. Carlson — answers first, no pressure.</p>
 <ul><li>Review of your biggest concerns</li><li>Movement testing and a posture check</li><li>We check the areas causing the problem</li><li>An honest answer on whether chiropractic can help</li></ul>
-<a class="btn gold" href="#book" style="position:relative;z-index:1">Claim the $67 Assessment</a>
+<a class="btn gold" href="#book" data-visit-interest="assessment" style="position:relative;z-index:1">Claim the $67 Assessment</a>
 </div>
 <div class="plain-card">
 <p class="eyebrow">Option B · Go Complete</p>
 <h3 style="margin-top:12px">Comprehensive New Patient Visit</h3>
 <p>The complete path from day one:</p>
 <ul><li>Complete examination</li><li>X-rays when appropriate</li><li>Treatment starts</li></ul>
-<a class="btn ghost" href="#book">Book the Complete Visit</a>
+<a class="btn ghost" href="#book" data-visit-interest="new">Book the Complete Visit</a>
 </div>
 </div></div></section>
 
@@ -425,6 +425,18 @@ input,select,textarea{text-align:center}
 
 
 <script>
+/* Carry the selected first-visit option into the shared request form. */
+document.querySelectorAll('a[data-visit-interest]').forEach(function(link){
+  link.addEventListener('click',function(){
+    var field=document.getElementById('serviceSel');
+    if(!field)return;
+    var option=Array.from(field.options).find(function(item){
+      var label=item.textContent.trim();
+      return link.dataset.visitInterest==='assessment' ? label.endsWith('Body Fix Assessment') : label==='Comprehensive New Patient Visit';
+    });
+    if(option)field.value=option.value;
+  });
+});
 /* today highlight */
 var row=document.querySelector('#hours tr[data-day="'+new Date().getDay()+'"]');if(row)row.classList.add('today');
 /* booking form -> LeadConnector webhook (query params) */
